@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Casa Leichner</title>
+<style>
+  body{font-family:Arial,sans-serif;text-align:center;padding:48px 20px;font-size:20px;color:#555}
+  .sp{width:42px;height:42px;margin:0 auto 18px;border:5px solid #ddd;border-top-color:#2e7d32;border-radius:50%;animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  button{font-size:20px;padding:12px 22px;border-radius:10px;border:1px solid #bbb;background:#f3f3f3}
+</style>
+</head>
+<body>
+<div id="m"><div class="sp"></div>Cargando… / טוען…</div>
+<script>
+/* Casa Leichner – puerta (v9.7). Pide la página al sistema sin usar la cuenta de Google del teléfono. */
+var API = "https://script.google.com/macros/s/AKfycbzHMgWkEK1Q6NlOa5AH4J5iWpIMirZvpnZ7INTK14Jgu_RcCrWNbbucjxeTt1rFVVuR/exec";
+(function () {
+  var m = document.getElementById('m');
+  function error(t) {
+    m.innerHTML = '❌ ' + String(t).replace(/</g, '&lt;') +
+      '<br><br><button onclick="location.reload()">🔄 Intentar otra vez / לנסות שוב</button>';
+  }
+  var q = {};
+  location.search.replace(/^\?/, '').split('&').forEach(function (par) {
+    if (!par) return;
+    var i = par.indexOf('='), k = i < 0 ? par : par.slice(0, i), v = i < 0 ? '' : par.slice(i + 1);
+    try { q[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+  });
+  if (!q.t) { error('Link incompleto / קישור לא שלם'); return; }
+  function pedir(intento) {
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ fn: 'html97', args: [q] }),
+      redirect: 'follow'
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { error(j.e || 'Error'); return; }
+        var t = String(j.r.title || 'Casa Leichner').replace(/</g, '&lt;');
+        document.open();
+        document.write('<!DOCTYPE html><html><head><meta charset="utf-8">' +
+          '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + t + '</title></head><body>' +
+          j.r.html + '</body></html>');
+        document.close();
+      })
+      .catch(function () {
+        if (intento < 2) setTimeout(function () { pedir(intento + 1); }, 1500);
+        else error('Sin conexión – revisa el internet / אין חיבור לאינטרנט');
+      });
+  }
+  pedir(0);
+})();
+</script>
+</body>
+</html>
