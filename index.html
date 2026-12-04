@@ -2,21 +2,40 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Casa">
+<meta name="theme-color" content="#2E6E65">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Casa Leichner</title>
 <style>
-  body{font-family:Arial,sans-serif;text-align:center;padding:48px 20px;font-size:20px;color:#555}
-  .sp{width:42px;height:42px;margin:0 auto 18px;border:5px solid #ddd;border-top-color:#2e7d32;border-radius:50%;animation:g 1s linear infinite}
+  body{font-family:-apple-system,Arial,sans-serif;text-align:center;padding:48px 20px;font-size:20px;color:#555;background:#F4F1EA}
+  .sp{width:42px;height:42px;margin:0 auto 18px;border:5px solid #ddd;border-top-color:#2E6E65;border-radius:50%;animation:g 1s linear infinite}
   @keyframes g{to{transform:rotate(360deg)}}
   button{font-size:20px;padding:12px 22px;border-radius:10px;border:1px solid #bbb;background:#f3f3f3}
 </style>
 </head>
 <body>
-<div id="m"><div class="sp"></div>Cargando… / טוען…</div>
+<div id="m"><img src="icon-180.png" width="72" height="72" alt="" style="border-radius:16px;margin-bottom:14px"><div class="sp"></div>Cargando… / טוען…</div>
 <script>
-/* Casa Leichner – puerta (v9.7). Pide la página al sistema sin usar la cuenta de Google del teléfono. */
+/* Casa Leichner – puerta (v10.6). Pide la página al sistema sin usar la cuenta de Google del teléfono.
+   v10.6: ícono + pantalla completa en la pantalla de inicio del iPhone (apple-touch-icon, manifest, standalone). */
 var API = "https://script.google.com/macros/s/AKfycbzHMgWkEK1Q6NlOa5AH4J5iWpIMirZvpnZ7INTK14Jgu_RcCrWNbbucjxeTt1rFVVuR/exec";
+var HEAD_APP = '<meta charset="utf-8">' +
+  '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+  '<meta name="apple-mobile-web-app-capable" content="yes">' +
+  '<meta name="mobile-web-app-capable" content="yes">' +
+  '<meta name="apple-mobile-web-app-status-bar-style" content="default">' +
+  '<meta name="apple-mobile-web-app-title" content="Casa">' +
+  '<meta name="theme-color" content="#2E6E65">' +
+  '<link rel="apple-touch-icon" href="icon-180.png">' +
+  '<link rel="icon" type="image/png" href="icon-192.png">' +
+  '<link rel="manifest" href="manifest.webmanifest">';
 (function () {
   var m = document.getElementById('m');
   function error(t) {
@@ -42,8 +61,7 @@ var API = "https://script.google.com/macros/s/AKfycbzHMgWkEK1Q6NlOa5AH4J5iWpIMir
         if (!j.ok) { error(j.e || 'Error'); return; }
         var t = String(j.r.title || 'Casa Leichner').replace(/</g, '&lt;');
         document.open();
-        document.write('<!DOCTYPE html><html><head><meta charset="utf-8">' +
-          '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + t + '</title></head><body>' +
+        document.write('<!DOCTYPE html><html><head>' + HEAD_APP + '<title>' + t + '</title></head><body>' +
           j.r.html + '</body></html>');
         document.close();
       })
